@@ -40,7 +40,7 @@ if (m_bActiveState && GameManager.Instance.Committed())
 	m_kWinRect = GUI.Window(0,m_kWinRect,ProcessWindow,"Scenario Complete");
 }
 ```
-1. For our simple SCORM setup, we just want to know whether the user disabled all the mines successfully or not (e.g. pass/fail). Thus, when the round is complete, we must notify the `ScormManager` of our success or failure through a simple call to `SetSatisfaction`, which describes whether the primary objective was satisfied or not:
+1. For our simple SCORM setup, we just want to know whether the user disabled all the mines successfully or not (e.g. pass/fail). Thus, when the round is complete, our `GameCompleteState` class must notify the `ScormManager` of our success or failure through a simple call to `SetSatisfaction`, which describes whether the primary objective was satisfied or not. Modify `GameCompleteState.OnStateEntered` by adding the new lines shown here:
 ```csharp
 public override void OnStateEntered()
 {
