@@ -3,7 +3,8 @@ By following the outlined steps below, you will be able to take the sample Unity
 1. Download and unzip the [Minesweep 3D](broken) demo application into the folder where you extracted or cloned scorm4unity.
 1. Navigate to the folder `MineSweep 3D\Assets` and open up the scene called demoscene.
 1. Right-click under the Project tab, and select Import Package/Custom Package. Navigate to where you have unzipped the Unity SCORM Integration Toolkit and select the package file ScormIntegrationKit.
-1. After importing the SCORM Integration Toolkit, you should see a new menu item marked SCORM on the main menu bar.  Click on this item and select "Create Scorm Manager" from the dropdown list.
+1. After importing the SCORM Integration Toolkit, you should see a new menu item marked SCORM on the main menu bar.  Click on this item and select "Create Scorm Manager" from the dropdown list. 
+1. Select the ScormManager game object from the hierarchy, and drag the script found at `ADL SCORM\Plugins\ScormManager.cs` onto the Script field in the inspector.
 1. Parent all items in the Hierarchy to the SCORM manager.  This is easily done by dragging them onto the listing for ScormManager in the Hierarchy.
 1. Open up the GameManager.cs script file, which is a component of the GameManager object.  This should open up in MonoDevelop.
 1. Add the following members to the `GameManager` class:
