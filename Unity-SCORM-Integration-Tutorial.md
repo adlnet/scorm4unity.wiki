@@ -64,11 +64,23 @@ public override void OnStateEntered()
    {
 	m_sScenarioState = "Player Removed All Mines";
 	m_kRectScenarioState = new Rect(120, 120, 160, 20);
-	ScormManager.SetSatisfaction(Scorm2004.successStatusType.passed); //You prevented all the 'splosions :-)
+	ScormManager.SetSatisfaction(Scorm2004.successStatusType.passed); //You kept from 'sploding :-)
    }
 ```
 Finally, we need to tell the `ScormManager` that the user _completed_ the course and then say there's nothing more to record so it can send your data to an LMS, LRS, etc.:
 ```csharp
-ScormManager.SetCompletionStatus(Scorm2004.completionStatusType.complete); //Satisfied or not, we're still done
-ScormManager.Commit(); //No going back now.
+ScormManager.SetCompletionStatus(Scorm2004.completionStatusType.complete); 
+ScormManager.Commit(); //No going back now...
 ```
+1. From the Unity main menu, Choose File->Build Settings. In the dialog that appears, look under Platform and choose Web Player. Click the button called Player Settings.
+1. In the inspector, choose the WebPlayer Template called SCORM.
+1. In the Build Settings dialog, choose Build. Pick a location and export the WebPlayer. Close the dialog when you're done.
+1. Choose SCORM->Export SCORM Package from the main menu. Read the warning, then click ok.
+1. In the ScormPackager dialog, click the button titled Player Location on the top right. Choose the directory where you published the WebPlayer in step 9. Note: this directory should contain the WebPlayer folder.
+1. Give your course and your scene a title in the text boxes on the dialog (Note: Select the SCORM version supported by your LMS. For additional information see www.adlnet.gov).
+1. Click Publish at the bottom. Choose a filename and a location.
+1. Upload this course to your LMS. This step differs based on the LMS you are using (See ADL's [SCORM Details Page](http://www.adlnet.gov/capabilities/scorm#tab-learn) for a list of certified products and SCORM Adopters). When you launch it, you will see your Unity simulation. Play through and satisfy your success criteria. Exit your simulation – you should see the LMS mark the course as passed.
+
+That’s it! Your Unity Simulation should now report its completion and success status to the LMS. From here, you can begin tracking interactions, objectives and other SCORM data model elements. You can also access data about the student, such as name or playback preferences. You can even store data in the LMS to resume your simulation from a given state, or check other LMS features like global objectives.
+
+For information on SCORM and SCORM conformance, see http://www.adlnet.gov/capabilities/scorm. For information on a specific version of SCORM, select the version at http://www.adlnet.gov/capabilities/scorm#tab-projects.
