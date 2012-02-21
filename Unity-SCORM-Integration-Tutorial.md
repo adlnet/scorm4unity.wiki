@@ -44,12 +44,7 @@ if (m_bActiveState && GameManager.Instance.Committed())
 ```csharp
 public override void OnStateEntered()
 {
-   m_bActiveState = true;
-   GameManager.Instance.StopGame();
-   int iMinesRemoved = MineDisarmHandler.Instance.transform.childCount - MineDisarmHandler.Instance.GetActiveMineCount();
-   m_sMinesRemoved = "Mines Removed: " + iMinesRemoved.ToString();
-   m_sTimeElapsed = "Time Elapsed: " + GameManager.Instance.GetGameCompletionTime().ToString();
-   m_sPlayerScore = "Score: " + ScoreTrackingHandler.Instance.GetPlayerScore().ToString();
+   // ...snip...
 
    if (MineDisarmHandler.Instance.GetActiveMineCount() > 0)
    {
