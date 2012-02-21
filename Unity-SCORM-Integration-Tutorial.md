@@ -53,7 +53,12 @@ if (m_bActiveState && GameManager.Instance.Committed())
 ```csharp
 public override void OnStateEntered()
 {
-   //...snip...
+   m_bActiveState = true;
+   GameManager.Instance.StopGame();
+   int iMinesRemoved = MineDisarmHandler.Instance.transform.childCount - MineDisarmHandler.Instance.GetActiveMineCount();
+   m_sMinesRemoved = "Mines Removed: " + iMinesRemoved.ToString();
+   m_sTimeElapsed = "Time Elapsed: " + GameManager.Instance.GetGameCompletionTime().ToString();
+   m_sPlayerScore = "Score: " + ScoreTrackingHandler.Instance.GetPlayerScore().ToString();
 
    if (MineDisarmHandler.Instance.GetActiveMineCount() > 0)
    {
@@ -70,8 +75,9 @@ public override void OnStateEntered()
 ```
 Finally, we need to tell the `ScormManager` that the user _completed_ the course and then say there's nothing more to record so it can send your data to an LMS, LRS, etc.:
 ```csharp
-ScormManager.SetCompletionStatus(Scorm2004.completionStatusType.complete); 
-ScormManager.Commit(); //No going back now...
+   ScormManager.SetCompletionStatus(Scorm2004.completionStatusType.complete); 
+   ScormManager.Commit(); //No going back now...
+}
 ```
 1. From the Unity main menu, Choose File->Build Settings. In the dialog that appears, look under Platform and choose Web Player. Click the button called Player Settings.
 1. In the inspector, choose the WebPlayer Template called SCORM.
