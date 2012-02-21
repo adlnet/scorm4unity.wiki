@@ -34,15 +34,6 @@ void Scorm_Commit_Complete()
 }
 ```
 1. In the `MenuState` script class, modify the conditional in the `OnGUI` function to account for SCORM activation:
-
-From
-```csharp
-if (m_bActiveState)
-{
-	m_kWinRect = GUI.Window(0,m_kWinRect,ProcessWindow,"Scenario Complete");
-}
-```
-to
 ```csharp
 if (m_bActiveState && GameManager.Instance.Committed())
 {
@@ -79,7 +70,6 @@ Finally, we need to tell the `ScormManager` that the user _completed_ the course
    ScormManager.Commit(); //No going back now...
 }
 ```
-
 1. From the Unity main menu, Choose File->Build Settings. In the dialog that appears, look under Platform and choose Web Player. Click the button called Player Settings.
 1. In the inspector, choose the WebPlayer Template called SCORM.
 1. In the Build Settings dialog, choose Build. Pick a location and export the WebPlayer. Close the dialog when you're done.
