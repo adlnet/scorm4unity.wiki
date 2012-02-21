@@ -33,11 +33,18 @@ void Scorm_Commit_Complete()
 	m_bCommitted = true;
 }
 ```
-1. In the `MenuState` script class, modify the conditional in the `OnGUI` function to account for SCORM activation:
+1. In the `MenuState` script class, modify the conditional in the `OnGUI` function to account for SCORM initialization:
+```csharp
+if (m_bActiveState && GameManager.Instance.Initialized())
+{
+   m_kWinRect = GUI.Window(0,m_kWinRect,ProcessWindow,"MineSweep 3D");
+}
+```
+1. In the `GameCompleteState` script class, modify the conditional in the `OnGUI` function to account for SCORM commit hooks:
 ```csharp
 if (m_bActiveState && GameManager.Instance.Committed())
 {
-	m_kWinRect = GUI.Window(0,m_kWinRect,ProcessWindow,"Scenario Complete");
+   m_kRectWindow = GUI.Window(0,m_kRectWindow,ProcessWindow,"Scenario Complete");
 }
 ```
 1. For our simple SCORM setup, we just want to know whether the user disabled all the mines successfully or not (e.g. pass/fail). Thus, when the round is complete, our `GameCompleteState` class must notify the `ScormManager` of our success or failure through a simple call to `SetSatisfaction`, which describes whether the primary objective was satisfied or not. Modify `GameCompleteState.OnStateEntered` by adding the new lines shown here:
