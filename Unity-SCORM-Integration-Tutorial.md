@@ -79,6 +79,7 @@ Finally, we need to tell the `ScormManager` that the user _completed_ the course
    ScormManager.Commit(); //No going back now...
 }
 ```
+
 1. From the Unity main menu, Choose File->Build Settings. In the dialog that appears, look under Platform and choose Web Player. Click the button called Player Settings.
 1. In the inspector, choose the WebPlayer Template called SCORM.
 1. In the Build Settings dialog, choose Build. Pick a location and export the WebPlayer. Close the dialog when you're done.
