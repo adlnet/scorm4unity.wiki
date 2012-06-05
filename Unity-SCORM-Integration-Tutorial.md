@@ -69,7 +69,7 @@ public override void OnStateEntered()
 ```
 Finally, we need to tell the `ScormManager` that the user _completed_ the course and then say there's nothing more to record so it can send your data to an LMS, LRS, etc.:
 ```csharp
-   ScormManager.SetCompletionStatus(Scorm2004.completionStatusType.complete); 
+   ScormManager.SetCompletionStatus(Scorm2004.completionStatusType.completed); 
    ScormManager.Commit(); //No going back now...
 }
 ```
