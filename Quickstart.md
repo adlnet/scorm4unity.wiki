@@ -12,7 +12,7 @@ Follow the steps below to get Unity-SCORM up and running in no time at all. By f
     ScormManager.Commit();
 ```
 1. Locate your simulation’s shutdown or exit procedure. Add logic to call this when you receive the message `Scorm_Commit_Complete`. Make sure that the logic that controls this is attached to a child gameobject of the `ScormManager` so that it will receive the message. Call `ScormManager.Terminate()` as the last function in the shutdown procedure.
-1. In your game startup logic, make sure the simulation does not begin or pauses until you receive the `Scorm_Initialization_Complete` message. Make sure the logic that controls this is attached to a child gameobject of the `ScormManager` so that it will receive the message.
+1. In your game startup logic, make sure the simulation does not begin or pauses until you receive the `Scorm_Initialize_Complete` message. Make sure the logic that controls this is attached to a child gameobject of the `ScormManager` so that it will receive the message.
 1. Choose File->Build Settings from the main menu. In the dialog that appears, look under Platform and choose Web Player. Click the button called Player Settings.
 1. In the inspector, choose the WebPlayer Template called SCORM.
 1. In the Build Settings dialog, choose Build. Pick a location and export the WebPlayer.
